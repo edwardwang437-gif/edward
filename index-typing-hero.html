@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="王建晨的個人作品集，展示學習經歷、工作經驗與個人技能。" />
+  <meta name="theme-color" content="#101a2c" />
+  <title>王建晨｜個人作品集</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #fff;
+      --ink: #172033;
+      --muted: #667085;
+      --navy: #101a2c;
+      --navy-soft: #1c2b45;
+      --accent: #8db8ff;
+      --accent-bright: #a9caff;
+      --line: #e5eaf1;
+      --shadow: 0 12px 32px rgba(16, 26, 44, .10);
+      --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: var(--font);
+      line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    header { position: absolute; inset: 0 0 auto; z-index: 5; color: #fff; }
+    .nav { display: flex; justify-content: space-between; align-items: center; min-height: 82px; }
+    .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: .08em; }
+    .nav-links { display: flex; gap: 30px; color: rgba(255,255,255,.82); font-size: .92rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background: radial-gradient(circle at 78% 25%, #28558d 0, transparent 34%), linear-gradient(125deg, #101a2c 0%, #173f78 58%, #1d4d83 100%);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%; pointer-events: none; z-index: -1;
+    }
+    .hero::before { width: 560px; height: 560px; right: -150px; top: 70px; }
+    .hero::after { width: 390px; height: 390px; right: -65px; top: 155px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px; }
+    .hero-content { position: relative; z-index: 1; padding: 145px 0 95px; max-width: 760px; }
+    .eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 18px 0 10px; font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: 1.12; letter-spacing: -.035em; }
+    .hero-role { min-height: 1.65em; margin: 0; color: rgba(255,255,255,.9); font-size: clamp(1.2rem, 2.6vw, 1.75rem); font-weight: 650; }
+    .typed-role { color: var(--accent-bright); }
+    .cursor {
+      display: inline-block; margin-left: 3px; color: var(--accent-bright); font-weight: 400;
+      animation: blink .8s steps(1, end) infinite;
+    }
+    @keyframes blink { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
+    .hero-description { max-width: 570px; margin: 22px 0 26px; color: rgba(255,255,255,.72); }
+    .social-links { display: flex; align-items: center; gap: 12px; margin: 0 0 30px; }
+    .social-link {
+      width: 42px; height: 42px; display: inline-grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.24); border-radius: 50%; color: #fff;
+      background: rgba(255,255,255,.06); transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .social-link:hover, .social-link:focus-visible { transform: translateY(-3px); background: rgba(141,184,255,.18); border-color: var(--accent); }
+    .social-link svg { width: 19px; height: 19px; fill: currentColor; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 47px;
+      padding: 10px 23px; border: 1px solid rgba(141,184,255,.8); border-radius: 999px;
+      color: #fff; font-weight: 750; transition: .2s ease;
+    }
+    .hero-button.primary { color: var(--navy); background: var(--accent); border-color: var(--accent); }
+    .hero-button:hover { transform: translateY(-2px); background: var(--accent-bright); color: var(--navy); }
+    .hero-photo-wrap { position: relative; justify-self: end; width: min(100%, 390px); }
+    .hero-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; border: 5px solid rgba(255,255,255,.16); box-shadow: 0 22px 55px rgba(4,19,43,.30); }
+    .photo-note { position: absolute; left: -24px; bottom: 25px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; color: #fff; background: rgba(16,26,44,.78); backdrop-filter: blur(10px); font-size: .85rem; }
+
+    .stats { width: 100%; color: #fff; background: #0b1220; padding: 34px 0 38px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .stat { text-align: center; padding: 10px 14px; }
+    .stat-number { color: var(--accent); font-size: clamp(2.4rem, 5vw, 3.5rem); line-height: 1.1; font-weight: 800; letter-spacing: .02em; }
+    .stat-label { margin-top: 10px; color: rgba(255,255,255,.76); font-size: .92rem; }
+    section:not(.hero):not(.stats) { padding: 92px 0; }
+    .section-heading { margin-bottom: 38px; }
+    .section-kicker { color: #5279b4; font-size: .78rem; font-weight: 800; letter-spacing: .18em; }
+    h2 { margin: 8px 0 0; color: var(--navy); font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.25; }
+    #about { background: var(--bg); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 64px; }
+    .about-photo-wrap { min-width: 0; }
+    .about-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow); background: #e3e9f1; }
+    .about-label { display: inline-block; margin-bottom: 16px; color: #5279b4; font-size: .92rem; font-weight: 700; }
+    .about-copy { margin: 20px 0 26px; color: #4f5b6d; font-size: 1rem; }
+    .highlight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .highlight-card { min-height: 112px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .highlight-card h3 { margin: 0 0 5px; color: var(--navy); font-size: 1rem; }
+    .highlight-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+    #projects { background: #fff; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .project-card { padding: 26px 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: transform .2s ease, box-shadow .2s ease; }
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .project-number { color: #6e96d1; font-size: .82rem; font-weight: 800; letter-spacing: .12em; }
+    .project-card h3 { margin: 12px 0 8px; color: var(--navy); font-size: 1.15rem; }
+    .project-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    #skills { background: var(--bg); }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill { padding: 9px 16px; border: 1px solid #dce5f1; border-radius: 999px; background: #fff; color: #34445e; font-size: .92rem; font-weight: 600; }
+    footer { padding: 28px 0; color: rgba(255,255,255,.68); background: var(--navy); text-align: center; font-size: .88rem; }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 36px, 560px); }
+      .nav { min-height: 70px; }
+      .nav-links { gap: 15px; font-size: .82rem; }
+      .hero { min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; gap: 8px; padding-top: 82px; padding-bottom: 54px; }
+      .hero-content { padding: 35px 0 10px; }
+      .hero-photo-wrap { justify-self: center; width: min(78%, 300px); margin-top: 28px; }
+      .hero-photo { aspect-ratio: 5 / 4; }
+      .photo-note { left: -12px; bottom: 14px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .stat:last-child { grid-column: 1 / -1; }
+      section:not(.hero):not(.stats) { padding: 70px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-photo { aspect-ratio: 5 / 4; max-height: 440px; }
+      .project-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: .76rem; }
+      .highlight-grid { grid-template-columns: 1fr; }
+      .stat-label { font-size: .84rem; }
+      .hero-actions { align-items: stretch; }
+      .hero-button { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="主要導覽">
+      <a class="brand" href="#home">王建晨</a>
+      <div class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#projects">經歷</a>
+        <a href="#skills">技能</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">PERSONAL PORTFOLIO <span style="color:#f7df9b; letter-spacing:0"> ✦ CREATIVE MINDSET</span></div>
+          <h1>Hi, I'm 王建晨.</h1>
+          <p class="hero-role">I'm a <span class="typed-role" id="typed-role" aria-live="polite">Frontend Developer</span><span class="cursor" aria-hidden="true">|</span></p>
+          <p class="hero-description">
+            喜歡探索創意與科技的交集，持續學習新技能，並把想法轉化成有意義的體驗。
+            相信好的作品來自好奇心、溝通與不斷嘗試。
+          </p>
+          <div class="social-links" aria-label="Social media links">
+            <!-- Replace these sample profile URLs with your own account links. -->
+            <a class="social-link" href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.65 2.08 3.53 1.59.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.8H4.98V9.3h2.95v9.5ZM6.45 8a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.37 10.8h-2.94v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.64V9.3h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.98 0 3.54 1.96 3.54 4.5v5.22Z"/></svg>
+            </a>
+            <a class="social-link" href="https://www.instagram.com/yourusername/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2Zm4.8 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.15a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg>
+            </a>
+          </div>
+          <div class="hero-actions">
+            <a class="hero-button primary" href="#about">認識我 About Me</a>
+            <a class="hero-button" href="#projects">查看我的經歷</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="keren.jpg" alt="王建晨個人形象照片" />
+          <span class="photo-note">✦ Always learning, always creating.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="個人亮點">
+      <div class="container stats-grid">
+        <div class="stat"><div class="stat-number">03</div><div class="stat-label">語言能力：中文、英文、印尼文</div></div>
+        <div class="stat"><div class="stat-number">02</div><div class="stat-label">身分：大學生與星巴克夥伴</div></div>
+        <div class="stat"><div class="stat-number">01</div><div class="stat-label">持續成長：勇於接受新挑戰</div></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo-wrap"><img class="about-photo" src="王建晨個人照片.jpg" alt="王建晨個人照片" /></div>
+          <div class="about-content">
+            <div class="section-heading"><div class="section-kicker">ABOUT ME</div><h2>關於我</h2></div>
+            <div class="about-label">我喜歡聽歌、唱歌、打羽毛球、打鼓，也喜歡團隊合作。</div>
+            <p class="about-copy">大家好，我是王建晨，目前就讀於僑光科技大學行銷與流通管理系，同時在星巴克工作。我喜歡行銷企劃、團隊合作及認識新朋友，也樂於學習新事物、接受不同挑戰。我是一個有創意、擅長溝通且重視團隊合作的人，希望透過不斷學習與累積經驗，讓自己持續成長。</p>
+            <div class="highlight-grid">
+              <article class="highlight-card"><h3>👋 認識我</h3><p>Get to Know Me</p></article>
+              <article class="highlight-card"><h3>🌱 持續成長</h3><p>喜歡學習新事物，並勇於接受不同挑戰。</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">PROJECTS & EXPERIENCES</div><h2>我的經歷</h2></div>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-number">01 / LEADERSHIP</div><h3>班級幹部經驗</h3><p>透過班級事務與同學溝通合作，培養責任感、組織能力及團隊合作精神。</p></article>
+          <article class="project-card"><div class="project-number">02 / WORK EXPERIENCE</div><h3>星巴克工作經驗</h3><p>透過第一線服務工作，累積顧客服務、溝通表達、團隊合作及臨場應變經驗。</p></article>
+          <article class="project-card"><div class="project-number">03 / CAMPUS LIFE</div><h3>參與學校活動</h3><p>參與校園活動，增加與不同同學交流的機會，培養合作能力與活動參與經驗。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">SKILLS</div><h2>技能與專長</h2></div>
+        <div class="skills-list">
+          <span class="skill">Canva</span><span class="skill">Microsoft PowerPoint</span><span class="skill">Microsoft Word</span>
+          <span class="skill">行銷企劃</span><span class="skill">社群媒體經營</span><span class="skill">團隊合作</span>
+          <span class="skill">溝通能力</span><span class="skill">問題解決</span><span class="skill">中文</span><span class="skill">英文</span><span class="skill">印尼文</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© 2026 王建晨｜Personal Portfolio</div></footer>
+
+  <script>
+    // Typewriter loop: type -> pause for 2 seconds -> erase -> next role.
+    (() => {
+      const roleElement = document.getElementById('typed-role');
+      const roles = ['Frontend Developer', 'UI/UX Designer', 'Creative Coder', 'Problem Solver'];
+      const typingSpeed = 95;
+      const deletingSpeed = 48;
+      const pauseAfterTyping = 2000;
+      const pauseBeforeTyping = 350;
+      let roleIndex = 0;
+      let characterIndex = 0;
+      let isDeleting = false;
+
+      function typeLoop() {
+        const currentRole = roles[roleIndex];
+        roleElement.textContent = currentRole.slice(0, characterIndex);
+
+        if (!isDeleting && characterIndex < currentRole.length) {
+          characterIndex++;
+          window.setTimeout(typeLoop, typingSpeed);
+          return;
+        }
+        if (!isDeleting && characterIndex === currentRole.length) {
+          isDeleting = true;
+          window.setTimeout(typeLoop, pauseAfterTyping);
+          return;
+        }
+        if (isDeleting && characterIndex > 0) {
+          characterIndex--;
+          window.setTimeout(typeLoop, deletingSpeed);
+          return;
+        }
+
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        window.setTimeout(typeLoop, pauseBeforeTyping);
+      }
+
+      // Respect reduced-motion preferences while keeping the role readable.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        roleElement.textContent = roles[0];
+      } else {
+        characterIndex = roles[0].length;
+        roleElement.textContent = roles[0];
+        isDeleting = true;
+        window.setTimeout(typeLoop, pauseAfterTyping);
+      }
+    })();
+  </script>
+</body>
+</html>
